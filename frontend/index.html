@@ -1,0 +1,145 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>VisionRobot AI</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="dashboard">
+
+        <!-- ENCABEZADO -->
+        <header class="header">
+
+            <div class="header-title">
+                <h1>VisionRobot <span>AI</span></h1>
+                <p>Sistema de navegación robótica mediante visión artificial</p>
+            </div>
+
+            <div class="system-status">
+                <span class="status-dot"></span>
+                <span>Sistema en línea</span>
+            </div>
+
+        </header>
+
+
+        <!-- CONTENIDO PRINCIPAL -->
+        <main class="main-content">
+
+            <!-- PANEL IZQUIERDO -->
+            <section class="video-section">
+
+                <div class="video-panel">
+
+                    <div class="panel-header">
+                        <h2>Cámara en tiempo real</h2>
+                        <span id="camera-status" class="camera-badge">
+                            SIN CONEXIÓN
+                        </span>
+                    </div>
+
+                    <div class="video-container">
+
+                        <!-- Imagen cuando no hay video -->
+                        <div id="video-placeholder" class="video-placeholder">
+                            <div class="camera-icon">▣</div>
+                            <h3>Sin señal de video</h3>
+                            <p>Esperando conexión con ROS 2...</p>
+                        </div>
+
+                        <!-- Video recibido desde Flask -->
+                        <img
+                            id="camera-stream"
+                            src=""
+                            alt="Video del robot"
+                            style="display: none;"
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <!-- INFORMACIÓN DEL ROBOT -->
+                <div class="robot-info">
+
+                    <div class="info-item">
+                        <span class="info-label">Estado del robot</span>
+                        <span id="robot-state" class="state-badge">
+                            IDLE
+                        </span>
+                    </div>
+
+                    <div class="info-item">
+                        <span class="info-label">Objetos identificados</span>
+                        <span id="object-count" class="info-value">
+                            0
+                        </span>
+                    </div>
+
+                    <div class="info-item">
+                        <span class="info-label">Destino actual</span>
+                        <span id="current-destination" class="info-value">
+                            Ninguno
+                        </span>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- PANEL DERECHO: ASISTENTE -->
+            <section class="chat-section">
+
+                <div class="panel-header">
+                    <h2>Asistente de IA</h2>
+                </div>
+
+                <!-- Historial de mensajes -->
+                <div id="chat-messages" class="chat-messages">
+
+                    <div class="message assistant-message">
+                        Hola. Soy el asistente del sistema.
+                        Puedo explicarte el funcionamiento,
+                        consultar el estado del robot y ayudarte
+                        con el reconocimiento y la navegación.
+                    </div>
+
+                </div>
+
+                <!-- ENTRADA DE TEXTO -->
+                <form id="chat-form" class="chat-input-container">
+
+                    <input
+                        type="text"
+                        id="chat-input"
+                        placeholder="Escribe un mensaje..."
+                        autocomplete="off"
+                        required
+                    >
+
+                    <button type="submit" id="send-button">
+                        Enviar
+                    </button>
+
+                </form>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
